@@ -63,9 +63,6 @@ function cardTile(card) {
   </article>`;
 }
 
-// If a card's image is missing from the list response, fetch its detail record
-// and retry with the image URL returned there.
-const imageDetailRequests = new Set();
 function handleCardImageError(img) {
   const tile = img.closest(".card-tile");
   if (tile) tile.remove();
@@ -193,15 +190,15 @@ async function openDetails(id) {
     const img = imageUrl(card, "high");
     const backdrop = document.createElement("div");
     backdrop.className = "modal-backdrop";
-    backdrop.innerHTML = `<div class="modal"><button class="modal-close" aria-label="Close">ü</button>${img
+    backdrop.innerHTML = `<div class="modal"><button class="modal-close" aria-label="Close">×</button>${img
       ? `<img src="${escapeAttr(img)}" alt="${escapeHtml(card.name)}" onerror="this.style.display='none'">`
-      : "<div style='font-size:50px'>🄏</div>"}<h3>${escapeHtml(card.name)}</h3><p>${escapeHtml(card.rarity || "Pokémon TCG card")} ³ ${escapeHtml(card.set?.name || "")}</p><p>Illustrator: ${escapeHtml(card.illustrator || "Unknown")}</p><button class="primary-btn" data-modal-save="${escapeAttr(card.id)}">Add to collection</button></div>`;
+      : "<div style='font-size:50px'>🃏</div>"}<h3>${escapeHtml(card.name)}</h3><p>${escapeHtml(card.rarity || "Pokémon TCG card")} · ${escapeHtml(card.set?.name || "")}</p><p>Illustrator: ${escapeHtml(card.illustrator || "Unknown")}</p><button class="primary-btn" data-modal-save="${escapeAttr(card.id)}">Add to collection</button></div>`;
     document.body.appendChild(backdrop);
     backdrop.addEventListener("click", e => {
       if (e.target === backdrop || e.target.closest(".modal-close")) backdrop.remove();
     });
     backdrop.querySelector("[data-modal-save]").addEventListener("click", () => {
-      addToCollection($("data-modal-save"));
+      addToCollection(card.id);
       backdrop.remove();
     });
   } catch (e) {
