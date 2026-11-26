@@ -1,1 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21134b">
+  <title>Pokémon Card Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div><div class="bg-orb orb-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="pokeball"><i></i></span><span>POKÉMON <b>CARD LAB</b></span></a>
+    <nav><button class="nav-btn active" data-view="explore">Card Explorer</button><button class="nav-btn" data-view="packs">Booster Lab</button><button class="nav-btn" data-view="collection">My Collection <span id="collectionCount" class="count">0</span></button></nav>
+    <div class="api-pill"><span></span> POWERED BY TCGDEX</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow">YOUR COLLECTION STARTS HERE</div><h1>Catch your<br><em>favorite cards.</em></h1><p>Discover cards, open surprise packs and build your own Pokémon TCG collection.</p>
+        <div class="hero-actions"><button class="primary-btn" data-jump="packs">Open a booster <span>✦</span></button><button class="ghost-btn" data-jump="explore">Explore cards ↗</button></div>
+      </div>
+      <div class="hero-art"><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="hero-card card-back"><div class="back-swirl">✦</div><span>POKÉMON</span></div><div class="hero-card card-front"><img src="https://assets.tcgdex.net/en/base1/4/high.png" alt="Charizard Pokémon card" onerror="this.style.display='none'"><div class="card-glint"></div></div><div class="hero-tag">✦ COLLECT • DISCOVER • PLAY</div></div>
+    </section>
+
+    <section id="exploreView" class="view active">
+      <div class="section-heading"><div><div class="eyebrow">THE CARD DATABASE</div><h2>Explore cards <span>✦</span></h2><p>Find your next favorite card.</p></div><div class="result-count" id="resultCount">Loading cards...</div></div>
+      <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Search Pokémon cards..." autocomplete="off"></label><select id="categoryFilter"><option value="">All categories</option><option value="Pokemon">Pokémon</option><option value="Trainer">Trainer</option><option value="Energy">Energy</option></select><button class="filter-reset" id="resetFilters">Reset</button></div>
+      <div id="cardsGrid" class="cards-grid"><div class="loading">Shuffling the cards...</div></div>
+      <div class="load-more-wrap"><button id="loadMore" class="ghost-btn">Load more cards ↓</button></div>
+    </section>
+
+    <section id="packsView" class="view">
+      <div class="section-heading"><div><div class="eyebrow">A LITTLE BIT OF LUCK</div><h2>Booster Lab <span>🎁</span></h2><p>Every pack is a surprise. What will you find?</p></div></div>
+      <div class="pack-stage"><div class="pack-copy"><div class="pack-label">MYSTERY PACK · 5 CARDS</div><h3>Ready to<br>unwrap some magic?</h3><p>Open a pack to reveal five random cards from the TCGdex database. Add your favorites to your collection.</p><button id="openPack" class="primary-btn big">OPEN PACK <span>✦</span></button><div id="packStatus" class="pack-status">One pack. Five surprises.</div></div><div class="booster-visual"><div class="pack-shadow"></div><div class="booster"><div class="booster-top">POKÉMON</div><div class="booster-ball"><i></i></div><div class="booster-title">MYSTERY<br><b>PACK</b></div><div class="booster-bottom">TRADING CARD GAME</div><div class="booster-shine"></div></div><div class="pack-star star-a">✦</div><div class="pack-star star-b">✧</div></div></div>
+      <div id="packResults" class="pack-results hidden"><div class="section-heading compact"><div><div class="eyebrow">YOUR PULLS</div><h2>Pack results ✨</h2></div><span id="packSummary" class="result-count"></span></div><div id="packGrid" class="cards-grid pack-grid"></div></div>
+    </section>
+
+    <section id="collectionView" class="view">
+      <div class="section-heading"><div><div class="eyebrow">YOUR PERSONAL BINDER</div><h2>My collection <span>💜</span></h2><p>Your saved cards stay on this device.</p></div><div class="collection-total"><strong id="collectionTotal">0</strong><span>CARDS SAVED</span></div></div>
+      <div id="collectionGrid" class="cards-grid"><div class="empty-state">Your binder is waiting! Add cards from Card Explorer or Booster Lab. ✨</div></div>
+    </section>
+  </main>
+  <footer><span>POKÉMON CARD LAB</span><span>Card data & images by TCGdex · Fan-made project, not affiliated with Pokémon.</span></footer>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
